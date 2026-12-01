@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Resources\V1;
+
+use App\Models\{{ model }};
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Bentuk data satu {{ singular }}, dipakai BERSAMA halaman admin (Inertia)
+ * dan REST API. Dibuat oleh CRUD generator.
+ *
+ * Hanya kolom yang ditulis di sini yang dikirim ke browser / klien API, jadi
+ * kolom baru di tabel TIDAK otomatis bocor. Tambah / hapus sesuai kebutuhan
+ * (dan sesuaikan tipe TypeScript di form komponen bila halaman memakainya).
+ *
+ * @mixin {{ model }}
+ */
+class {{ model }}Resource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            // Pengenal acak (bila tabel punya kolom ulid); URL API memakainya.
+            'ulid' => $this->whenHas('ulid'),
+{{ resourceFields }}{{ resourceRelations }}        ];
+    }
+}

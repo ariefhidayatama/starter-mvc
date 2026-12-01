@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Actions\{{ model }};
+
+use App\Models\{{ model }};
+{{ actionImports }}
+/**
+ * Hapus {{ singular }}. Dibuat oleh CRUD generator.
+ *
+ * Dipakai bersama controller Web & API. Bila data masih dipakai di
+ * tempat lain, tolak di sini dengan App\Exceptions\BusinessException
+ * (pesan jelas, HTTP 409) seperti App\Actions\Category\DeleteCategoryAction.
+ */
+class Delete{{ model }}Action
+{
+    public function execute({{ model }} ${{ variable }}): void
+    {
+{{ destroyBody }}
+    }
+}

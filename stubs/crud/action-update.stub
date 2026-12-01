@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Actions\{{ model }};
+
+use App\Models\{{ model }};
+
+/**
+ * Ubah {{ singular }}. Dibuat oleh CRUD generator.
+ *
+ * Dipakai bersama controller Web & API. Taruh aturan bisnis saat
+ * mengubah (status yang tidak boleh diubah lagi, ...) di sini.
+ */
+class Update{{ model }}Action
+{
+    /**
+     * @param  array<string, mixed>  $data  data yang sudah lolos validasi{{ updateDataNote }}
+     */
+    public function execute({{ model }} ${{ variable }}, array $data): {{ model }}
+    {
+        ${{ variable }}->update($data);
+
+        return ${{ variable }};
+    }
+}

@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use App\Models\{{ model }};
+use App\Services\{{ model }}\{{ model }}QueryService;
+use App\Support\QuerySort;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+/**
+ * Query string daftar {{ pluralLower }} (Web & API). Dibuat oleh CRUD generator.
+ *
+ *   ?search=abc&sort={{ defaultSort }}&per_page=25
+ */
+class Index{{ model }}Request extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return (bool) $this->user()?->can('viewAny', {{ model }}::class);
+    }
+
+    /**
+     * @return array<string, list<mixed>>
+     */
+    public function rules(): array
+    {
+        return [
+            'search' => ['nullable', 'string', 'max:100'],
+            'sort' => ['nullable', Rule::in(QuerySort::options(array_keys({{ model }}QueryService::SORTS)))],
+            'per_page' => ['nullable', 'integer', Rule::in({{ model }}QueryService::PER_PAGE)],
+        ];
+    }
+}

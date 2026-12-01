@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Actions\{{ model }};
+
+use App\Models\{{ model }};
+{{ actionImports }}
+/**
+ * Tambah {{ singular }}. Dibuat oleh CRUD generator.
+ *
+ * Dipakai bersama controller Web & API. Taruh aturan bisnis saat
+ * menambah (nomor otomatis, nilai bawaan, cek stok, ...) di sini.
+ */
+class Create{{ model }}Action
+{
+{{ createExecute }}
+}

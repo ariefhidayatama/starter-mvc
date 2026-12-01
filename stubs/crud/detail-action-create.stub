@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Actions\{{ parentModel }};
+
+use App\Models\{{ model }};
+use App\Models\{{ parentModel }};
+
+/**
+ * Tambah satu baris {{ detailSingular }} ke {{ parentSingular }}. Dibuat oleh CRUD generator.
+ *
+ * Dipakai halaman detail DAN Create{{ parentModel }}Action (baris di form
+ * tambah {{ parentSingular }}), jadi aturan bisnis per baris cukup ditulis di sini.
+ */
+class Create{{ model }}Action
+{
+    /**
+     * @param  array<array-key, mixed>  $data  data baris yang sudah lolos validasi
+     */
+    public function execute({{ parentModel }} ${{ parentVariable }}, array $data): {{ model }}
+    {
+        // {{ dbTable }}.{{ foreignKey }} diisi otomatis lewat relasi {{ relation }}().
+        return ${{ parentVariable }}->{{ relation }}()->create($data);
+    }
+}

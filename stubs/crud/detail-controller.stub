@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Actions\{{ parentModel }}\Create{{ model }}Action;
+use App\Actions\{{ parentModel }}\Delete{{ model }}Action;
+use App\Actions\{{ parentModel }}\Update{{ model }}Action;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Save{{ model }}Request;
+use App\Http\Resources\V1\{{ model }}Resource;
+use App\Http\Resources\V1\{{ parentModel }}Resource;
+use App\Models\{{ model }};
+use App\Models\{{ parentModel }};
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
+
+/**
+ * Baris {{ detailSingular }} milik satu {{ parentSingular }} (master–detail). Dibuat oleh CRUD generator.
+ *
+ * Route bertingkat & "scoped": /admin/{{ parentSlug }}/{{{ parentParameter }}}/{{ detailSegment }}/{{{ detailParam }}}
+ * Laravel memastikan baris itu memang milik induk di URL (404 bila bukan).
+ * Hak akses mengikuti induk: boleh mengubah {{ parentSingular }} = boleh mengelola {{ detailTitleLower }}.
+ *
+ *   Request → Save{{ model }}Request (validasi + Policy induk) → Controller (tipis)
+ *           → App\Actions\{{ parentModel }}\*{{ model }}Action → Model
+ */
+class {{ model }}Controller extends Controller
+{
+    public function create({{ parentModel }} ${{ parentVariable }}): Response
+    {
+        Gate::authorize('update', ${{ parentVariable }});
+
+        return Inertia::render('admin/{{ parentSlug }}/{{ detailSegment }}/create', [
+            // Lewat Resource: kolom "ulid" hanya ada bila tabelnya punya (whenHas).
+            'parent' => {{ parentModel }}Resource::make(${{ parentVariable }})->resolve(),
+        ]);
+    }
+
+    public function store(Save{{ model }}Request $request, {{ parentModel }} ${{ parentVariable }}, Create{{ model }}Action $create{{ model }}): RedirectResponse
+    {
+        $create{{ model }}->execute(${{ parentVariable }}, $request->validated());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ detailSingularTitle }} added.']);
+
+        return to_route('admin.{{ parentSlug }}.edit', ${{ parentVariable }});
+    }
+
+    public function edit({{ parentModel }} ${{ parentVariable }}, {{ model }} ${{ detailVariable }}): Response
+    {
+        Gate::authorize('update', ${{ parentVariable }});
+
+        return Inertia::render('admin/{{ parentSlug }}/{{ detailSegment }}/edit', [
+            'parent' => {{ parentModel }}Resource::make(${{ parentVariable }})->resolve(),
+            'item' => {{ model }}Resource::make(${{ detailVariable }})->resolve(),
+        ]);
+    }
+
+    public function update(Save{{ model }}Request $request, {{ parentModel }} ${{ parentVariable }}, {{ model }} ${{ detailVariable }}, Update{{ model }}Action $update{{ model }}): RedirectResponse
+    {
+        $update{{ model }}->execute(${{ detailVariable }}, $request->validated());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ detailSingularTitle }} updated.']);
+
+        return to_route('admin.{{ parentSlug }}.edit', ${{ parentVariable }});
+    }
+
+    public function destroy({{ parentModel }} ${{ parentVariable }}, {{ model }} ${{ detailVariable }}, Delete{{ model }}Action $delete{{ model }}): RedirectResponse
+    {
+        Gate::authorize('update', ${{ parentVariable }});
+
+        $delete{{ model }}->execute(${{ detailVariable }});
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ detailSingularTitle }} deleted.']);
+
+        return to_route('admin.{{ parentSlug }}.edit', ${{ parentVariable }});
+    }
+}

@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Actions\{{ model }}\Create{{ model }}Action;
+use App\Actions\{{ model }}\Delete{{ model }}Action;
+use App\Actions\{{ model }}\Update{{ model }}Action;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Index{{ model }}Request;
+use App\Http\Requests\Admin\Save{{ model }}Request;
+use App\Http\Resources\V1\{{ model }}Resource;
+{{ controllerImports }}use App\Models\{{ model }};
+use App\Services\{{ model }}\{{ model }}QueryService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
+
+/**
+ * Admin → {{ plural }} (Web / Inertia). Dibuat oleh CRUD generator.
+ *
+ *   Request → Form Request (validasi + Policy) → Controller (tipis)
+ *           → Action / QueryService → Model → Resource → Inertia
+ *
+ * Controller API (Api\V1\{{ model }}Controller) memakai Form Request, Action,
+ * QueryService & Resource yang SAMA; yang berbeda hanya bentuk response.
+ * Hanya kolom yang ditulis di {{ model }}Resource yang sampai ke browser.
+ */
+class {{ model }}Controller extends Controller
+{
+    public function index(Index{{ model }}Request $request, {{ model }}QueryService $query): Response
+    {
+        /** @var array{search?: string|null, sort?: string|null, per_page?: int|string|null} $filters */
+        $filters = $request->validated();
+
+        return Inertia::render('admin/{{ slug }}/index', [
+            // Resource yang sama dengan API membentuk data tabel.
+            'items' => $query->paginate($filters)
+                ->through(fn ({{ model }} ${{ variable }}) => {{ model }}Resource::make(${{ variable }})->resolve($request)),
+            'filters' => [
+                'search' => $filters['search'] ?? '',
+                'sort' => $filters['sort'] ?? {{ model }}QueryService::DEFAULT_SORT,
+                'per_page' => (int) ($filters['per_page'] ?? {{ model }}QueryService::PER_PAGE[0]),
+            ],
+            'abilities' => $this->abilities(),
+        ]);
+    }
+
+    public function create(): Response
+    {
+        Gate::authorize('create', {{ model }}::class);
+
+        return Inertia::render('admin/{{ slug }}/create'{{ createProps }});
+    }
+
+{{ storeDoc }}    public function store(Save{{ model }}Request $request, Create{{ model }}Action $create{{ model }}): RedirectResponse
+    {
+{{ storeBody }}
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ singularTitle }} created.']);
+
+        return to_route('admin.{{ slug }}.index');
+    }
+
+    public function edit({{ model }} ${{ variable }}): Response
+    {
+        Gate::authorize('update', ${{ variable }});
+
+        return Inertia::render('admin/{{ slug }}/edit', [
+            'item' => {{ model }}Resource::make(${{ variable }})->resolve(),
+            'abilities' => $this->abilities(),
+{{ editProps }}        ]);
+    }
+
+    public function update(Save{{ model }}Request $request, {{ model }} ${{ variable }}, Update{{ model }}Action $update{{ model }}): RedirectResponse
+    {
+        $update{{ model }}->execute(${{ variable }}, {{ updateData }});
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ singularTitle }} updated.']);
+
+        return to_route('admin.{{ slug }}.index');
+    }
+
+    public function destroy({{ model }} ${{ variable }}, Delete{{ model }}Action $delete{{ model }}): RedirectResponse
+    {
+        Gate::authorize('delete', ${{ variable }});
+
+        $delete{{ model }}->execute(${{ variable }});
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => '{{ singularTitle }} deleted.']);
+
+        return to_route('admin.{{ slug }}.index');
+    }
+
+    /**
+     * Tombol yang boleh tampil: permission aplikasi DAN izin akun database.
+     *
+     * @return array{create: bool, update: bool, delete: bool}
+     */
+    private function abilities(): array
+    {
+        return [
+            'create' => Gate::allows('create', {{ model }}::class),
+            'update' => Gate::allows('update', new {{ model }}),
+            'delete' => Gate::allows('delete', new {{ model }}),
+        ];
+    }
+}

@@ -1,0 +1,294 @@
+{
+    "name": "Messages",
+    "table": "messages",
+    "db_table": "msg",
+    "db_connection": "sqlserver",
+    "existing_table": true,
+    "timestamps": true,
+    "audit": {
+        "created_at": "created_date",
+        "updated_at": "updated_date",
+        "created_by": "created_by",
+        "updated_by": "updated_by",
+        "user_max": 30
+    },
+    "model": "Message",
+    "fields": [
+        {
+            "name": "whs_code",
+            "type": "string",
+            "required": true,
+            "options": [],
+            "max": 10,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "owner_code",
+            "type": "string",
+            "required": true,
+            "options": [],
+            "max": 10,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "msg_group",
+            "type": "string",
+            "required": true,
+            "options": [],
+            "max": 15,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "msg_description",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "max": null,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "photo1",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "photo2",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "photo3",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "photo4",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "photo5",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "document1",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "document2",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        },
+        {
+            "name": "document3",
+            "type": "string",
+            "required": false,
+            "options": [],
+            "max": 500,
+            "unsigned": false,
+            "references": null
+        }
+    ],
+    "detail": {
+        "name": "Message details",
+        "table": "message_details",
+        "db_table": "msg_det",
+        "db_connection": "sqlserver",
+        "existing_table": true,
+        "timestamps": true,
+        "audit": {
+            "created_at": "created_date",
+            "updated_at": "updated_date",
+            "created_by": "created_by",
+            "updated_by": "updated_by",
+            "user_max": 30
+        },
+        "model": "MessageDetail",
+        "fields": [
+            {
+                "name": "trans_code",
+                "type": "string",
+                "required": true,
+                "options": [],
+                "max": 10,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "trans_no",
+                "type": "string",
+                "required": true,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "ref_no",
+                "type": "string",
+                "required": true,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "po_no",
+                "type": "string",
+                "required": true,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "prod_code",
+                "type": "string",
+                "required": false,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "loc_code",
+                "type": "string",
+                "required": false,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "pallet_no",
+                "type": "string",
+                "required": false,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "lot_no",
+                "type": "string",
+                "required": false,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "inv_status",
+                "type": "string",
+                "required": false,
+                "options": [],
+                "max": 30,
+                "unsigned": false,
+                "references": null
+            },
+            {
+                "name": "qty",
+                "type": "integer",
+                "required": false,
+                "options": [],
+                "max": 2147483647,
+                "unsigned": false,
+                "references": null
+            }
+        ],
+        "detail": null,
+        "foreign_key": "msg_id"
+    },
+    "foreign_key": null,
+    "url": "/admin/messages",
+    "migration": null,
+    "generated_at": "2026-11-13T07:01:15+00:00",
+    "files": {
+        "app/Models/MessageDetail.php": "6787b63d9f7327f506ed20c429b08529aaa6aec6",
+        "database/factories/MessageDetailFactory.php": "5806ed1504071076f0e52f2314ff7181f135a14a",
+        "app/Http/Requests/Admin/SaveMessageDetailRequest.php": "2c018e5381d99a61955403cd8e40975f5cbc5c83",
+        "app/Http/Controllers/Admin/MessageDetailController.php": "80c65698090aac99020fba1a8eadf13fceccd03c",
+        "resources/js/components/admin/message-detail-form.tsx": "87466bbfdd9779f9135fb5b4640006cf76cf186e",
+        "resources/js/components/admin/message-detail-section.tsx": "99bfd66cc3043aa0a38f99e2457678bdacab7e6a",
+        "resources/js/pages/admin/messages/details/create.tsx": "230a858cc4210b3b591aac50360d9ccf52c43a0e",
+        "resources/js/pages/admin/messages/details/edit.tsx": "649b3b1ae25672957ce5bec3f323a70dc0fe45b1",
+        "app/Models/Message.php": "0e1fbdf99bf4ea25d920e8f0df28d1949df0e48e",
+        "database/factories/MessageFactory.php": "e5693c0ccec5a309357bfcd591642ef16da1d719",
+        "app/Policies/MessagePolicy.php": "15e30e41121c9cef874567a78ba6deffd6c23b47",
+        "app/Http/Requests/Admin/SaveMessageRequest.php": "46a83949d6e3308e8f28bb10711f2b101dc2cded",
+        "app/Http/Controllers/Admin/MessageController.php": "7cda294adcf5892fc94eca4a07f331daa7cd6fae",
+        "tests/Feature/Admin/Generated/MessageCrudTest.php": "14d9a6bf4bb36c103345486249505b72199aac34",
+        "resources/js/components/admin/message-form.tsx": "0d3a53e110111e79002bd2858948494acfdabcd5",
+        "resources/js/pages/admin/messages/index.tsx": "2be7d771580e3a13a7bdfd577a4dfbceab5a1141",
+        "resources/js/pages/admin/messages/create.tsx": "df389d1d563070707886c3abfb28ec74f3c250e1",
+        "resources/js/pages/admin/messages/edit.tsx": "06d46477f364238baf1416082864c9fb0b8d2cbe",
+        "app/Http/Controllers/Api/V1/MessageController.php": "bb7e74aa7d8b984b5f8f941568d4f03f2d7db2a7",
+        "app/Http/Resources/V1/MessageResource.php": "0038931c9eef1d96846ca70d20a3c91bb65c73c4",
+        "app/Http/Resources/V1/MessageDetailResource.php": "3875c07b46b9ea8ba032a85171fb1ee133ffaad9",
+        "tests/Feature/Api/Generated/MessageApiTest.php": "bf2fad1d9fc521e51eff81c7d6a58271f35c15b3",
+        "app/Http/Requests/Admin/IndexMessageRequest.php": "9cf1e6931607f610c943fc2411bef8d0b7af7eba",
+        "app/Services/Message/MessageQueryService.php": "cec3d232c8059a9aebec8db48cf2340d6e6bd300",
+        "app/Actions/Message/CreateMessageAction.php": "78b2a0f72b872db5048bb9ad32b369e9d142c629",
+        "app/Actions/Message/UpdateMessageAction.php": "4fc4ae097eeda1f5db43e8f3843f592209977d0b",
+        "app/Actions/Message/DeleteMessageAction.php": "a552f55382bca25c47915834bebd81ef2b37f84c",
+        "app/Actions/Message/CreateMessageDetailAction.php": "4088bc0c5c24168292939994b5dee72140ec51bb",
+        "app/Actions/Message/UpdateMessageDetailAction.php": "fc9afa52f8cddafb52aeb4394fe06c76547584c6",
+        "app/Actions/Message/DeleteMessageDetailAction.php": "c28e5bc61c62db6b0a29f6b9e5f6188c530ff589"
+    },
+    "web": true,
+    "api": true,
+    "api_url": "/api/v1/messages",
+    "api_files": [
+        "app/Http/Controllers/Api/V1/MessageController.php",
+        "tests/Feature/Api/Generated/MessageApiTest.php"
+    ],
+    "fingerprints": {
+        "app/Http/Controllers/Api/V1/MessageController.php": "ada7e90e99d7ca07f012145fe3af8f8719acc363",
+        "app/Http/Resources/V1/MessageResource.php": "064c3e358652c9dd5a4ff73d8005e53483f3ad64",
+        "app/Http/Resources/V1/MessageDetailResource.php": "ac71b644afb19e61619e4241d61d2178dc7c5f53",
+        "tests/Feature/Api/Generated/MessageApiTest.php": "742fe924fe58b4f5349b4536186c068d5b13776c",
+        "app/Http/Requests/Admin/IndexMessageRequest.php": "665dedda3a443ab1b7437bc63760f7a05b09b2c9",
+        "app/Services/Message/MessageQueryService.php": "f86519b019a6ede0a73cab5e3f553b508b587bbc",
+        "app/Actions/Message/CreateMessageAction.php": "a31edb25beb0227d4b5d6cbf080951d56aff4574",
+        "app/Actions/Message/UpdateMessageAction.php": "ee52135ae5da826f821f3de031bfb887064f6456",
+        "app/Actions/Message/DeleteMessageAction.php": "a174ad492248f0cebee7f22ec402300e0df768f1",
+        "app/Actions/Message/CreateMessageDetailAction.php": "01fb63b4ad470f8b8da7a84ca55c1d5d66397e69",
+        "app/Actions/Message/UpdateMessageDetailAction.php": "eac590c0420b57d35086277f4423d18670f64771",
+        "app/Actions/Message/DeleteMessageDetailAction.php": "e243668a5284266b0634e92c2b44905f83a5d042",
+        "app/Http/Controllers/Admin/MessageDetailController.php": "c97d9bacda330bcd422b0abd7b65f74caac6b237"
+    }
+}
